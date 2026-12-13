@@ -1056,11 +1056,10 @@
       msg.textContent = `Sende Startsignal für ${monthLabel} an Home Assistant...`;
 
       try {
-        await fetch(HA_REPORT_WEBHOOK_URL, {
+        const webhookWithMonth = `${HA_REPORT_WEBHOOK_URL}?month=${encodeURIComponent(selectedYM)}`;
+        await fetch(webhookWithMonth, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ month: selectedYM })
+          mode: "no-cors"
         });
 
         msg.className = "msg success";
