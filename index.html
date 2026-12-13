@@ -51,6 +51,60 @@
       background: #f1f5f9; color: #475569;
     }
 
+    /* Status Badges für E-Mail-Versand */
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 14px 0;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .status-unit-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .status-unit-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .status-unit-vals {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-pill.sent {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-pill.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status-pill.missing {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
     /* Forms & Buttons */
     label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
     input, select, textarea {
@@ -64,8 +118,11 @@
       transition: background 0.15s ease;
     }
     button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     button.secondary { background: #e2e8f0; color: var(--text); }
     button.secondary:hover { background: #cbd5e1; }
+    button.success-btn { background: var(--success); color: #fff; }
+    button.success-btn:hover { background: #15803d; }
     button.danger-sm { background: #fee2e2; color: var(--danger); padding: 5px 10px; font-size: 0.8rem; }
     button.danger-sm:hover { background: #fecaca; }
 
@@ -526,6 +583,7 @@
 
       <!-- TAB 4: VERWALTUNG (NUR ADMIN) -->
       <div id="tab-admin" class="hidden">
+        <!-- KARTE 1: MONATSWERT EINTRAGEN -->
         <div class="card">
           <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Monatswert eintragen / ergänzen</h3>
           <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
@@ -559,6 +617,33 @@
           </form>
         </div>
 
+        <!-- KARTE 2: VERBRAUCHSBERICHTE PER E-MAIL SENDEN -->
+        <div class="card">
+          <div class="header-row" style="margin-bottom: 4px;">
+            <h3 style="margin: 0; font-size: 1.05rem;">✉️ Verbrauchsberichte per E-Mail senden</h3>
+            <span class="badge">Auto-Versand: 5. des Monats</span>
+          </div>
+          <p style="color: var(--muted); font-size: 0.84rem; margin-top: 4px; margin-bottom: 10px;">
+            Hier kannst du den Versand für einen Monat vorab manuell auslösen. Bereits manuell versendete Wohnungen werden am 5. des Monats nicht erneut verschickt.
+          </p>
+
+          <div style="display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 170px;">
+              <label for="reportMonthSelect" style="margin-top: 0;">Berichtsmonat auswählen</label>
+              <select id="reportMonthSelect"></select>
+            </div>
+            <button type="button" class="secondary" style="padding: 10px 14px;" onclick="refreshReportStatus()">Status prüfen</button>
+          </div>
+
+          <div id="reportStatusList" class="status-list"></div>
+
+          <button id="sendReportsBtn" type="button" class="success-btn btn-full-mobile" onclick="triggerEmailReports()">
+            Monatsberichte jetzt per E-Mail senden
+          </button>
+          <div id="reportSendMsg" class="msg"></div>
+        </div>
+
+        <!-- KARTE 3: MITTEILUNG ANSCHLAGEN -->
         <div class="card">
           <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Neue Mitteilung ans Schwarze Brett</h3>
           <form id="newsForm">
@@ -578,6 +663,7 @@
     // === KONFIGURATION ===
     const SUPABASE_URL = "https://dfyhoobsjrkhhztdnydr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_RFEgxzL0Ou6IrfLjgBvU0g_NVXscLJN";
+    const HA_REPORT_WEBHOOK_URL = "https://hooks.nabu.casa/gAAAAABrHnxy-7G4cB2dtHcKSYphKIcPlBegZrtjWEDxp6_j8za_TUwavt_2EppcMyCAtcO5_75ZXBDovwNcnyz5htT6nNSUsFMQSkQFA_-D-3xlllBPPKaWU0a8OUC53kV2Wuu5PyDe-U6yl2RIPv2rpU7cxOwt5rBDIpdUXkKBjl7JC5chlf4=";
 
     const CONTACT = {
       whatsapp: "491621377529",
@@ -868,6 +954,130 @@
     document.getElementById("unitSelect").addEventListener("change", updateAdminPlaceholders);
     document.getElementById("monthInput").addEventListener("change", updateAdminPlaceholders);
 
+    // === ADMIN: E-MAIL-BERICHTE STATUS & MANUELLER VERSAND ===
+    function populateReportMonths() {
+      if (!isAdmin) return;
+      const sel = document.getElementById("reportMonthSelect");
+      const prevVal = sel.value;
+
+      const now = new Date();
+      const prevMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const defaultYM = `${prevMonthDate.getFullYear()}-${String(prevMonthDate.getMonth() + 1).padStart(2, "0")}`;
+
+      const monthSet = new Set(enrichedReadings.map(r => r.monthKey));
+      monthSet.add(defaultYM);
+      const months = [...monthSet].sort().reverse();
+
+      sel.innerHTML = months.map(m => `<option value="${m}">${formatMonth(m)}</option>`).join("");
+      if (prevVal && months.includes(prevVal)) {
+        sel.value = prevVal;
+      } else {
+        sel.value = defaultYM;
+      }
+    }
+
+    function renderReportStatus() {
+      if (!isAdmin) return;
+      const listEl = document.getElementById("reportStatusList");
+      const selectedYM = document.getElementById("reportMonthSelect").value;
+      const unitIds = Object.keys(unitsMap).sort();
+
+      if (!selectedYM || unitIds.length === 0) {
+        listEl.innerHTML = '<div style="color: var(--muted); font-size: 0.85rem;">Keine Wohnungen gefunden.</div>';
+        return;
+      }
+
+      listEl.innerHTML = unitIds.map(uid => {
+        const uName = escapeHtml(unitsMap[uid]?.name || uid);
+        const rec = enrichedReadings.find(r => r.unit_id === uid && r.monthKey === selectedYM);
+
+        if (!rec) {
+          return `
+            <div class="status-row">
+              <div class="status-unit-info">
+                <span class="status-unit-name">${uName}</span>
+                <span class="status-unit-vals">Keine Monatsdaten für ${formatMonth(selectedYM)} vorhanden</span>
+              </div>
+              <span class="status-pill missing">Keine Daten</span>
+            </div>
+          `;
+        }
+
+        const heatTxt = rec.heat_kwh != null ? `${fmtNum(rec.heat_kwh, 1)} kWh` : "–";
+        const powerTxt = rec.power_kwh != null ? `${fmtNum(rec.power_kwh, 1)} kWh` : "–";
+        const waterTxt = rec.water_meter_m3 != null ? `${fmtNum(rec.water_meter_m3, 2)} m³` : "–";
+
+        let badgeHtml = `<span class="status-pill pending">⏳ Noch offen</span>`;
+        if (rec.report_sent_at) {
+          const dt = new Date(rec.report_sent_at);
+          const dateStr = dt.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+          const timeStr = dt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+          badgeHtml = `<span class="status-pill sent">✓ Gesendet (${dateStr}, ${timeStr})</span>`;
+        }
+
+        return `
+          <div class="status-row">
+            <div class="status-unit-info">
+              <span class="status-unit-name">${uName}</span>
+              <span class="status-unit-vals">Wärme: ${heatTxt} · Strom: ${powerTxt} · Wasser: ${waterTxt}</span>
+            </div>
+            ${badgeHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("reportMonthSelect").addEventListener("change", () => {
+      document.getElementById("reportSendMsg").textContent = "";
+      renderReportStatus();
+    });
+
+    async function refreshReportStatus() {
+      const msg = document.getElementById("reportSendMsg");
+      msg.className = "msg";
+      msg.textContent = "Aktualisiere Versandstatus...";
+      await loadAllData();
+      msg.textContent = "";
+    }
+
+    async function triggerEmailReports() {
+      if (!isAdmin) return;
+      const selectedYM = document.getElementById("reportMonthSelect").value;
+      const monthLabel = formatMonth(selectedYM);
+
+      if (!confirm(`Möchtest du die Verbrauchsberichte für ${monthLabel} jetzt per E-Mail über Home Assistant versenden?`)) {
+        return;
+      }
+
+      const btn = document.getElementById("sendReportsBtn");
+      const msg = document.getElementById("reportSendMsg");
+      btn.disabled = true;
+      msg.className = "msg";
+      msg.textContent = `Sende Startsignal für ${monthLabel} an Home Assistant...`;
+
+      try {
+        await fetch(HA_REPORT_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ month: selectedYM })
+        });
+
+        msg.className = "msg success";
+        msg.textContent = `Versand für ${monthLabel} ausgelöst! Prüfe Status in wenigen Sekunden...`;
+
+        setTimeout(async () => {
+          await loadAllData();
+          msg.textContent = `Versand für ${monthLabel} abgeschlossen. Status oben wurde aktualisiert.`;
+        }, 4500);
+      } catch (err) {
+        msg.className = "msg error";
+        msg.textContent = "Verbindungsfehler zu Home Assistant: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     // === ADMIN: ZÄHLERSTAND SPEICHERN ===
     document.getElementById("readingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1031,6 +1241,8 @@
       if (years.includes(prevYear)) filterYear.value = prevYear;
 
       updateAdminPlaceholders();
+      populateReportMonths();
+      renderReportStatus();
       renderAll();
     }
 
