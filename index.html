@@ -105,6 +105,70 @@
       color: #475569;
     }
 
+    /* Modal für Empfänger-Auswahl */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24);
+      border: 1px solid var(--border);
+    }
+    .recipient-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 16px 0;
+    }
+    .recipient-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      margin: 0;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .recipient-option:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .recipient-option input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--success);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .recipient-option-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
     /* Forms & Buttons */
     label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
     input, select, textarea {
@@ -357,6 +421,7 @@
       .kpi-value { font-size: 1.2rem; }
       .scroll-hint { display: block; }
       .btn-full-mobile { width: 100%; }
+      .modal-actions button { flex: 1; }
       .sticky-col {
         width: 68px;
         min-width: 68px;
@@ -637,7 +702,7 @@
 
           <div id="reportStatusList" class="status-list"></div>
 
-          <button id="sendReportsBtn" type="button" class="success-btn btn-full-mobile" onclick="triggerEmailReports()">
+          <button id="sendReportsBtn" type="button" class="success-btn btn-full-mobile" onclick="openRecipientModal()">
             Monatsberichte jetzt per E-Mail senden
           </button>
           <div id="reportSendMsg" class="msg"></div>
@@ -655,6 +720,25 @@
             <div id="newsMsg" class="msg"></div>
           </form>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUSWAHL-MODAL FÜR EMPFÄNGER -->
+  <div id="recipientModal" class="modal-backdrop hidden" onclick="if(event.target === this) closeRecipientModal()">
+    <div class="modal-card">
+      <h3 style="margin: 0 0 4px 0; font-size: 1.1rem;">Empfänger auswählen</h3>
+      <p id="modalMonthSubtitle" style="margin: 0; font-size: 0.85rem; color: var(--muted);">
+        Wähle aus, wer den Bericht jetzt erhalten soll:
+      </p>
+
+      <div id="recipientCheckboxes" class="recipient-list"></div>
+
+      <div id="modalValidationMsg" class="msg error" style="margin-top: 0; margin-bottom: 10px;"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="closeRecipientModal()">Abbrechen</button>
+        <button type="button" class="success-btn" onclick="confirmAndSendReports()">Auswahl jetzt senden</button>
       </div>
     </div>
   </div>
@@ -1040,14 +1124,65 @@
       msg.textContent = "";
     }
 
-    async function triggerEmailReports() {
+    function openRecipientModal() {
       if (!isAdmin) return;
       const selectedYM = document.getElementById("reportMonthSelect").value;
       const monthLabel = formatMonth(selectedYM);
+      document.getElementById("modalMonthSubtitle").textContent =
+        `Berichtsmonat ${monthLabel} – wähle die Empfänger aus:`;
+      document.getElementById("modalValidationMsg").textContent = "";
 
-      if (!confirm(`Möchtest du die Verbrauchsberichte für ${monthLabel} jetzt per E-Mail über Home Assistant versenden?`)) {
+      const unitIds = Object.keys(unitsMap).sort();
+      const unitCheckboxes = unitIds.map(uid => {
+        const uName = escapeHtml(unitsMap[uid]?.name || uid);
+        const rec = enrichedReadings.find(r => r.unit_id === uid && r.monthKey === selectedYM);
+        const subInfo = rec
+          ? (rec.report_sent_at ? "Bereits gesendet (erneuter Versand möglich)" : "Einzelbericht an Mietpartei")
+          : "Keine Monatsdaten vorhanden";
+        return `
+          <label class="recipient-option">
+            <input type="checkbox" name="reportTarget" value="${escapeHtml(uid)}" ${rec ? "checked" : ""} />
+            <div>
+              <span>${uName}</span>
+              <span class="recipient-option-sub">${subInfo}</span>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const landlordCheckbox = `
+        <label class="recipient-option" style="border-top: 2px solid #cbd5e1; margin-top: 4px;">
+          <input type="checkbox" name="reportTarget" value="landlord" checked />
+          <div>
+            <span>Vermieter-Gesamtübersicht</span>
+            <span class="recipient-option-sub">Benjamin &amp; Tina (alle Wohnungen zusammengefasst)</span>
+          </div>
+        </label>
+      `;
+
+      document.getElementById("recipientCheckboxes").innerHTML = unitCheckboxes + landlordCheckbox;
+      document.getElementById("recipientModal").classList.remove("hidden");
+    }
+
+    function closeRecipientModal() {
+      document.getElementById("recipientModal").classList.add("hidden");
+    }
+
+    async function confirmAndSendReports() {
+      if (!isAdmin) return;
+      const checked = [...document.querySelectorAll('input[name="reportTarget"]:checked')].map(el => el.value);
+      const valMsg = document.getElementById("modalValidationMsg");
+
+      if (checked.length === 0) {
+        valMsg.textContent = "Bitte wähle mindestens einen Empfänger aus.";
         return;
       }
+
+      closeRecipientModal();
+
+      const selectedYM = document.getElementById("reportMonthSelect").value;
+      const monthLabel = formatMonth(selectedYM);
+      const targetsParam = checked.join(",");
 
       const btn = document.getElementById("sendReportsBtn");
       const msg = document.getElementById("reportSendMsg");
@@ -1056,8 +1191,8 @@
       msg.textContent = `Sende Startsignal für ${monthLabel} an Home Assistant...`;
 
       try {
-        const webhookWithMonth = `${HA_REPORT_WEBHOOK_URL}?month=${encodeURIComponent(selectedYM)}`;
-        await fetch(webhookWithMonth, {
+        const webhookUrl = `${HA_REPORT_WEBHOOK_URL}?month=${encodeURIComponent(selectedYM)}&mode=manual&targets=${encodeURIComponent(targetsParam)}`;
+        await fetch(webhookUrl, {
           method: "POST",
           mode: "no-cors"
         });
