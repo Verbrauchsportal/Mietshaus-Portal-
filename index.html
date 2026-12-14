@@ -51,7 +51,7 @@
       background: #f1f5f9; color: #475569;
     }
 
-    /* Status Badges für E-Mail-Versand */
+    /* Status Badges für E-Mail-Versand & Aktivität */
     .status-list {
       display: flex;
       flex-direction: column;
@@ -103,6 +103,117 @@
     .status-pill.missing {
       background: #f1f5f9;
       color: #475569;
+    }
+
+    /* Postfach & Dokumente */
+    .doc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .doc-item.is-unread {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .doc-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+    .doc-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .cat-billing { background: #ffedd5; color: #9a3412; }
+    .cat-contract { background: #e0e7ff; color: #3730a3; }
+    .cat-info { background: #e0f2fe; color: #075985; }
+    .new-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #dc2626;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+    .unit-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .doc-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .doc-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tab-count {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #dc2626;
+      color: #fff;
+      vertical-align: middle;
+    }
+
+    /* Checkbox-Zeile im Upload-Formular */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
     /* Modal für Empfänger-Auswahl */
@@ -175,6 +286,10 @@
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 9px; font-size: 0.95rem; background: #fff; color: var(--text);
     }
+    input[type="file"] {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
     textarea { resize: vertical; min-height: 80px; }
     button {
       padding: 10px 16px; border: none; border-radius: 9px;
@@ -187,7 +302,8 @@
     button.secondary:hover { background: #cbd5e1; }
     button.success-btn { background: var(--success); color: #fff; }
     button.success-btn:hover { background: #15803d; }
-    button.danger-sm { background: #fee2e2; color: var(--danger); padding: 5px 10px; font-size: 0.8rem; }
+    button.btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    button.danger-sm { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 0.8rem; }
     button.danger-sm:hover { background: #fecaca; }
 
     /* News Banner */
@@ -213,7 +329,11 @@
     .tabs {
       display: flex; gap: 4px; background: #e2e8f0; padding: 4px; border-radius: 12px;
       margin-bottom: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex: 1; white-space: nowrap; background: transparent; color: var(--muted);
       padding: 9px 8px; border-radius: 9px; font-size: 0.88rem; font-weight: 600;
@@ -417,11 +537,12 @@
     @media (max-width: 560px) {
       body { padding: 10px; }
       .card { padding: 14px; }
-      .tab-btn { font-size: 0.8rem; padding: 8px 4px; }
+      .tab-btn { font-size: 0.78rem; padding: 8px 6px; }
       .kpi-value { font-size: 1.2rem; }
       .scroll-hint { display: block; }
       .btn-full-mobile { width: 100%; }
       .modal-actions button { flex: 1; }
+      .doc-actions { width: 100%; justify-content: flex-end; }
       .sticky-col {
         width: 68px;
         min-width: 68px;
@@ -492,6 +613,7 @@
       <div class="tabs">
         <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Übersicht</button>
         <button class="tab-btn" data-tab="history" onclick="switchTab('history')">Verlauf</button>
+        <button class="tab-btn" data-tab="docs" onclick="switchTab('docs')">Postfach<span id="docsUnreadCount" class="tab-count hidden"></span></button>
         <button class="tab-btn" data-tab="info" onclick="switchTab('info')">Infos</button>
         <button id="adminTabBtn" class="tab-btn hidden" data-tab="admin" onclick="switchTab('admin')">Verwaltung</button>
       </div>
@@ -608,7 +730,29 @@
         </div>
       </div>
 
-      <!-- TAB 3: HAUS-INFOS & KONTAKT -->
+      <!-- TAB 3: POSTFACH / DOKUMENTE -->
+      <div id="tab-docs" class="hidden">
+        <div class="card">
+          <div class="header-row" style="margin-bottom: 10px;">
+            <div>
+              <h3 style="margin: 0; font-size: 1.05rem;">📂 Mein Postfach</h3>
+              <span style="font-size: 0.8rem; color: var(--muted);">Abrechnungen, Mietvertrag &amp; wichtige Unterlagen</span>
+            </div>
+            <select id="filterDocCategory" style="width: auto; padding: 6px 10px; font-size: 0.86rem;">
+              <option value="all">Alle Kategorien</option>
+              <option value="billing">Abrechnungen</option>
+              <option value="contract">Vertrag &amp; Protokolle</option>
+              <option value="info">Haus-Infos</option>
+            </select>
+          </div>
+
+          <div id="docsList">
+            <p style="color: var(--muted); font-size: 0.9rem; margin: 0;">Lade Dokumente...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: HAUS-INFOS & KONTAKT -->
       <div id="tab-info" class="hidden">
         <div class="card">
           <h3 style="font-size: 1.05rem; margin-bottom: 12px;">📌 Schwarzes Brett</h3>
@@ -646,9 +790,71 @@
         </div>
       </div>
 
-      <!-- TAB 4: VERWALTUNG (NUR ADMIN) -->
+      <!-- TAB 5: VERWALTUNG (NUR ADMIN) -->
       <div id="tab-admin" class="hidden">
-        <!-- KARTE 1: MONATSWERT EINTRAGEN -->
+        <!-- KARTE 1: DOKUMENT INS MIETER-POSTFACH LEGEN -->
+        <div class="card">
+          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">📄 Dokument ins Mieter-Postfach legen</h3>
+          <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
+            Lade Abrechnungen, Mietverträge oder Hausordnungen als PDF hoch (max. 15 MB). Jede Wohnung sieht nur ihre eigenen Dokumente sowie Mitteilungen an „Alle Wohnungen“.
+          </p>
+          <form id="docUploadForm">
+            <div class="form-grid">
+              <div>
+                <label for="docUnitSelect">Empfänger</label>
+                <select id="docUnitSelect" required></select>
+              </div>
+              <div>
+                <label for="docCategorySelect">Kategorie</label>
+                <select id="docCategorySelect" required>
+                  <option value="billing">Abrechnung</option>
+                  <option value="contract">Vertrag &amp; Protokoll</option>
+                  <option value="info">Haus-Info / Ordnung</option>
+                </select>
+              </div>
+              <div>
+                <label for="docTitleInput">Dokumententitel</label>
+                <input id="docTitleInput" type="text" required placeholder="z. B. Heizkostenabrechnung 2026" />
+              </div>
+              <div>
+                <label for="docFileInput">PDF-Datei auswählen</label>
+                <input id="docFileInput" type="file" accept="application/pdf,.pdf" required />
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="docNotifyEmail" type="checkbox" checked />
+              <span>Mieter zusätzlich per E-Mail über das neue Dokument informieren</span>
+            </label>
+
+            <button id="docUploadBtn" type="submit" class="btn-full-mobile">PDF hochladen</button>
+            <div id="docUploadMsg" class="msg"></div>
+          </form>
+
+          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+            <div class="header-row" style="margin-bottom: 8px;">
+              <strong style="font-size: 0.9rem;">Hinterlegte Dokumente &amp; Lesestatus</strong>
+              <button type="button" class="secondary btn-sm" onclick="loadAllData()">Aktualisieren</button>
+            </div>
+            <div id="adminDocsList">
+              <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">Noch keine Dokumente hochgeladen.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTE 2: PORTAL-AKTIVITÄT DER MIETER -->
+        <div class="card">
+          <div class="header-row" style="margin-bottom: 4px;">
+            <h3 style="margin: 0; font-size: 1.05rem;">👀 Portal-Aktivität der Mieter</h3>
+            <button type="button" class="secondary btn-sm" onclick="loadAllData()">Aktualisieren</button>
+          </div>
+          <p style="color: var(--muted); font-size: 0.84rem; margin-top: 4px; margin-bottom: 10px;">
+            Zeigt dir, wann jede Mietpartei zuletzt im Verbrauchsportal aktiv war und wie oft sie es bisher geöffnet hat.
+          </p>
+          <div id="tenantActivityList" class="status-list" style="margin-bottom: 0;"></div>
+        </div>
+
+        <!-- KARTE 3: MONATSWERT EINTRAGEN -->
         <div class="card">
           <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Monatswert eintragen / ergänzen</h3>
           <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
@@ -682,7 +888,7 @@
           </form>
         </div>
 
-        <!-- KARTE 2: VERBRAUCHSBERICHTE PER E-MAIL SENDEN -->
+        <!-- KARTE 4: VERBRAUCHSBERICHTE PER E-MAIL SENDEN -->
         <div class="card">
           <div class="header-row" style="margin-bottom: 4px;">
             <h3 style="margin: 0; font-size: 1.05rem;">✉️ Verbrauchsberichte per E-Mail senden</h3>
@@ -708,7 +914,7 @@
           <div id="reportSendMsg" class="msg"></div>
         </div>
 
-        <!-- KARTE 3: MITTEILUNG ANSCHLAGEN -->
+        <!-- KARTE 5: MITTEILUNG ANSCHLAGEN -->
         <div class="card">
           <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Neue Mitteilung ans Schwarze Brett</h3>
           <form id="newsForm">
@@ -760,6 +966,12 @@
       2027: { heat: 0.1349, power: 0.3179, water: 4.50 }
     };
 
+    const DOC_CATEGORIES = {
+      billing:  { label: "Abrechnung", cls: "cat-billing" },
+      contract: { label: "Vertrag & Protokoll", cls: "cat-contract" },
+      info:     { label: "Haus-Info", cls: "cat-info" }
+    };
+
     function getTariff(monthStr) {
       const year = parseInt((monthStr || "2026").slice(0, 4), 10);
       return year <= 2026 ? TARIFFS[2026] : (TARIFFS[year] || TARIFFS[2027]);
@@ -780,7 +992,23 @@
       return Number.isFinite(num) ? num : NaN;
     }
 
-    // Chart.js Plugin-Generator: Werte direkt über den Balken zeichnen (unterstützt Einzel- & Stapelbalken)
+    function sanitizeFilename(name) {
+      return name
+        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+        .replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue")
+        .replace(/ß/g, "ss")
+        .replace(/[^a-zA-Z0-9._-]/g, "_");
+    }
+
+    function formatDateTimeDE(isoStr) {
+      if (!isoStr) return "Noch nie";
+      const dt = new Date(isoStr);
+      const datePart = dt.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const timePart = dt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+      return `${datePart}, ${timePart} Uhr`;
+    }
+
+    // Chart.js Plugin-Generator
     function createBarLabelPlugin(unit, barDecimals, isStacked = false) {
       return {
         id: "barValueLabels",
@@ -838,12 +1066,14 @@
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let isAdmin = false;
+    let currentUnitId = null;
     let currentUnitName = "Heider Str. 1";
     let unitsMap = {};
     let rawMonthlyData = [];
     let enrichedReadings = [];
     let allDailyReadings = [];
     let allAnnouncements = [];
+    let allDocuments = [];
     let currentMetric = "heat";
     let chartInstance = null;
     let bannerDismissed = false;
@@ -863,7 +1093,7 @@
 
     // === NAVIGATION ===
     function switchTab(tabName) {
-      ["overview", "history", "info", "admin"].forEach(t => {
+      ["overview", "history", "docs", "info", "admin"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
       });
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -902,7 +1132,6 @@
       rangeEl.value = heatFactor.toFixed(2);
       inputEl.value = heatFactor.toFixed(2);
 
-      // Track-Füllung: orange für Admin, komplett grau für Mieter
       const ratio = ((heatFactor - 1.0) / 0.35) * 100;
       if (isAdmin) {
         rangeEl.disabled = false;
@@ -1019,6 +1248,297 @@
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
     });
+
+    // === POSTFACH / DOKUMENTE ===
+    function getLocalReadSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem("read_shared_docs") || "[]"));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function markSharedDocReadLocally(docId) {
+      const s = getLocalReadSet();
+      s.add(String(docId));
+      localStorage.setItem("read_shared_docs", JSON.stringify([...s]));
+    }
+
+    function isDocUnreadForTenant(doc) {
+      if (isAdmin) return false;
+      if (doc.unit_id === "all") {
+        return !getLocalReadSet().has(String(doc.id));
+      }
+      return !doc.opened_at;
+    }
+
+    async function openDocument(docId) {
+      const doc = allDocuments.find(d => String(d.id) === String(docId));
+      if (!doc) return;
+
+      // Signierte URL für 10 Minuten aus privatem Bucket erzeugen
+      const { data, error } = await sb.storage
+        .from("tenant_documents")
+        .createSignedUrl(doc.file_path, 600);
+
+      if (error || !data?.signedUrl) {
+        alert("Dokument konnte nicht geöffnet werden: " + (error?.message || "Unbekannter Fehler"));
+        return;
+      }
+
+      window.open(data.signedUrl, "_blank", "noopener");
+
+      // Lesebestätigung speichern (nur für Mieter)
+      if (!isAdmin) {
+        if (doc.unit_id === "all") {
+          markSharedDocReadLocally(doc.id);
+          renderDocuments();
+        } else if (!doc.opened_at) {
+          const nowIso = new Date().toISOString();
+          const { error: updErr } = await sb
+            .from("tenant_documents")
+            .update({ opened_at: nowIso })
+            .eq("id", doc.id);
+          if (!updErr) {
+            doc.opened_at = nowIso;
+            renderDocuments();
+          }
+        }
+      }
+    }
+
+    async function deleteDocument(docId) {
+      if (!isAdmin) return;
+      const doc = allDocuments.find(d => String(d.id) === String(docId));
+      if (!doc) return;
+      if (!confirm(`Dokument „${doc.title}“ wirklich unwiderruflich löschen?`)) return;
+
+      await sb.storage.from("tenant_documents").remove([doc.file_path]);
+      const { error } = await sb.from("tenant_documents").delete().eq("id", doc.id);
+      if (error) {
+        alert("Fehler beim Löschen: " + error.message);
+      } else {
+        await loadAllData();
+      }
+    }
+
+    document.getElementById("docUploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+
+      const msg = document.getElementById("docUploadMsg");
+      const btn = document.getElementById("docUploadBtn");
+      msg.className = "msg";
+
+      const targetUnit = document.getElementById("docUnitSelect").value;
+      const category = document.getElementById("docCategorySelect").value;
+      const title = document.getElementById("docTitleInput").value.trim();
+      const fileInput = document.getElementById("docFileInput");
+      const notifyEmail = document.getElementById("docNotifyEmail").checked;
+      const file = fileInput.files[0];
+
+      if (!file) {
+        msg.className = "msg error";
+        msg.textContent = "Bitte wähle zuerst eine PDF-Datei aus.";
+        return;
+      }
+
+      if (file.size > 15 * 1024 * 1024) {
+        msg.className = "msg error";
+        msg.textContent = "Die Datei ist größer als 15 MB. Bitte verkleinere das PDF vorher.";
+        return;
+      }
+
+      btn.disabled = true;
+      msg.textContent = "Lade PDF hoch...";
+
+      const cleanName = sanitizeFilename(file.name);
+      const storagePath = `${targetUnit}/${Date.now()}_${cleanName}`;
+      const sizeKb = Math.max(1, Math.round(file.size / 1024));
+
+      const { error: uploadErr } = await sb.storage
+        .from("tenant_documents")
+        .upload(storagePath, file, {
+          contentType: file.type || "application/pdf",
+          upsert: false
+        });
+
+      if (uploadErr) {
+        msg.className = "msg error";
+        msg.textContent = "Upload fehlgeschlagen: " + uploadErr.message;
+        btn.disabled = false;
+        return;
+      }
+
+      const { error: dbErr } = await sb.from("tenant_documents").insert([{
+        unit_id: targetUnit,
+        category,
+        title,
+        file_path: storagePath,
+        file_size_kb: sizeKb
+      }]);
+
+      if (dbErr) {
+        await sb.storage.from("tenant_documents").remove([storagePath]);
+        msg.className = "msg error";
+        msg.textContent = "Datenbank-Fehler: " + dbErr.message;
+        btn.disabled = false;
+        return;
+      }
+
+      if (notifyEmail) {
+        try {
+          const webhookUrl = `${HA_REPORT_WEBHOOK_URL}?mode=doc_notify&target=${encodeURIComponent(targetUnit)}&title=${encodeURIComponent(title)}`;
+          await fetch(webhookUrl, { method: "POST", mode: "no-cors" });
+        } catch (err) {
+          console.warn("Webhook-Hinweis konnte nicht ausgelöst werden:", err);
+        }
+      }
+
+      msg.className = "msg success";
+      msg.textContent = notifyEmail
+        ? "Dokument hochgeladen und E-Mail-Benachrichtigung ausgelöst!"
+        : "Dokument erfolgreich im Postfach hinterlegt.";
+
+      document.getElementById("docTitleInput").value = "";
+      fileInput.value = "";
+      btn.disabled = false;
+      await loadAllData();
+    });
+
+    function renderDocuments() {
+      const listEl = document.getElementById("docsList");
+      const adminListEl = document.getElementById("adminDocsList");
+      const badgeEl = document.getElementById("docsUnreadCount");
+      const catFilter = document.getElementById("filterDocCategory").value;
+
+      // Ungelesene Dokumente für Mieter zählen
+      const unreadCount = isAdmin ? 0 : allDocuments.filter(isDocUnreadForTenant).length;
+      if (unreadCount > 0) {
+        badgeEl.textContent = unreadCount;
+        badgeEl.classList.remove("hidden");
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+
+      // Für Postfach-Ansicht nach Wohnungsfilter (Admin) & Kategorie filtern
+      const unitFilter = isAdmin ? document.getElementById("filterUnit").value : "all";
+      let visibleDocs = [...allDocuments];
+      if (isAdmin && unitFilter !== "all") {
+        visibleDocs = visibleDocs.filter(d => d.unit_id === unitFilter || d.unit_id === "all");
+      }
+      if (catFilter !== "all") {
+        visibleDocs = visibleDocs.filter(d => (d.category || "info") === catFilter);
+      }
+
+      if (visibleDocs.length === 0) {
+        listEl.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem; margin: 0;">Keine Dokumente in dieser Ansicht vorhanden.</p>';
+      } else {
+        listEl.innerHTML = visibleDocs.map(d => {
+          const cat = DOC_CATEGORIES[d.category] || DOC_CATEGORIES.info;
+          const unread = isDocUnreadForTenant(d);
+          const dateStr = new Date(d.created_at).toLocaleDateString("de-DE");
+          const sizeStr = d.file_size_kb ? ` · ${d.file_size_kb} KB` : "";
+          const targetLabel = d.unit_id === "all"
+            ? "Alle Wohnungen"
+            : (unitsMap[d.unit_id]?.name || d.unit_id);
+
+          return `
+            <div class="doc-item ${unread ? "is-unread" : ""}">
+              <div class="doc-main">
+                <div class="doc-badges">
+                  <span class="cat-badge ${cat.cls}">${cat.label}</span>
+                  ${unread ? '<span class="new-badge">NEU</span>' : ""}
+                  ${isAdmin ? `<span class="unit-tag">${escapeHtml(targetLabel)}</span>` : ""}
+                </div>
+                <div class="doc-title">${escapeHtml(d.title)}</div>
+                <div class="doc-meta">Eingestellt am ${dateStr}${sizeStr}</div>
+              </div>
+              <div class="doc-actions">
+                <button type="button" class="btn-sm" onclick="openDocument(${d.id})">PDF öffnen</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Admin-Verwaltungsliste (alle Dokumente mit Lesebestätigung & Löschen)
+      if (isAdmin && adminListEl) {
+        if (allDocuments.length === 0) {
+          adminListEl.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem; margin: 0;">Noch keine Dokumente hochgeladen.</p>';
+        } else {
+          adminListEl.innerHTML = allDocuments.map(d => {
+            const cat = DOC_CATEGORIES[d.category] || DOC_CATEGORIES.info;
+            const dateStr = new Date(d.created_at).toLocaleDateString("de-DE");
+            const targetLabel = d.unit_id === "all"
+              ? "Alle Wohnungen"
+              : (unitsMap[d.unit_id]?.name || d.unit_id);
+
+            let readStatusHtml = "";
+            if (d.unit_id === "all") {
+              readStatusHtml = '<span class="status-pill missing">Sammel-Info</span>';
+            } else if (d.opened_at) {
+              readStatusHtml = `<span class="status-pill sent">✓ Gelesen (${formatDateTimeDE(d.opened_at)})</span>`;
+            } else {
+              readStatusHtml = '<span class="status-pill pending">⏳ Noch ungelesen</span>';
+            }
+
+            return `
+              <div class="status-row">
+                <div class="status-unit-info" style="flex: 1; min-width: 180px;">
+                  <div class="doc-badges" style="margin-bottom: 2px;">
+                    <span class="unit-tag">${escapeHtml(targetLabel)}</span>
+                    <span class="cat-badge ${cat.cls}">${cat.label}</span>
+                  </div>
+                  <span class="status-unit-name">${escapeHtml(d.title)}</span>
+                  <span class="status-unit-vals">Hochgeladen am ${dateStr}</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  ${readStatusHtml}
+                  <button type="button" class="secondary btn-sm" onclick="openDocument(${d.id})">Öffnen</button>
+                  <button type="button" class="danger-sm" onclick="deleteDocument(${d.id})">Löschen</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    document.getElementById("filterDocCategory").addEventListener("change", renderDocuments);
+
+    // === ADMIN: PORTAL-AKTIVITÄT DER MIETER ===
+    function renderTenantActivity() {
+      if (!isAdmin) return;
+      const listEl = document.getElementById("tenantActivityList");
+      const unitIds = Object.keys(unitsMap).sort();
+
+      if (unitIds.length === 0) {
+        listEl.innerHTML = '<div style="color: var(--muted); font-size: 0.85rem;">Keine Wohnungen gefunden.</div>';
+        return;
+      }
+
+      listEl.innerHTML = unitIds.map(uid => {
+        const u = unitsMap[uid];
+        const uName = escapeHtml(u?.name || uid);
+        const count = Number(u?.login_count) || 0;
+        const lastSeen = u?.last_seen_at;
+
+        const pillHtml = lastSeen
+          ? `<span class="status-pill sent">✓ ${formatDateTimeDE(lastSeen)}</span>`
+          : `<span class="status-pill missing">Noch nicht angemeldet</span>`;
+
+        return `
+          <div class="status-row">
+            <div class="status-unit-info">
+              <span class="status-unit-name">${uName}</span>
+              <span class="status-unit-vals">${count > 0 ? `${count}× im Portal angemeldet` : "Bisher 0 Aufrufe"}</span>
+            </div>
+            ${pillHtml}
+          </div>
+        `;
+      }).join("");
+    }
 
     // === ADMIN: VORHANDENE WERTE ALS PLATZHALTER ANZEIGEN ===
     function updateAdminPlaceholders() {
@@ -1319,22 +1839,37 @@
       if (isAdmin) {
         const unitSelect = document.getElementById("unitSelect");
         const filterUnit = document.getElementById("filterUnit");
+        const docUnitSelect = document.getElementById("docUnitSelect");
         unitSelect.innerHTML = "";
         filterUnit.innerHTML = '<option value="all">Alle Wohnungen</option>';
+        docUnitSelect.innerHTML = '<option value="all">Alle Wohnungen (Sammel-Info)</option>';
         (units || []).forEach(u => {
           unitSelect.innerHTML += `<option value="${u.id}">${u.name}</option>`;
           filterUnit.innerHTML += `<option value="${u.id}">${u.name}</option>`;
+          docUnitSelect.innerHTML += `<option value="${u.id}">${u.name}</option>`;
         });
         filterUnit.classList.remove("hidden");
         document.getElementById("portalTitle").textContent = "Heider Str. 1";
         document.getElementById("userSubline").textContent = user.email;
+        currentUnitId = null;
         currentUnitName = "Heider Str. 1";
       } else {
         document.getElementById("filterUnit").classList.add("hidden");
         const myUnit = (units || []).find(u => u.tenant_user_id === user.id);
+        currentUnitId = myUnit ? myUnit.id : null;
         currentUnitName = myUnit ? myUnit.name : "Heider Str. 1";
         document.getElementById("portalTitle").textContent = myUnit ? `Wohnung ${myUnit.name}` : "Heider Str. 1";
         document.getElementById("userSubline").textContent = "Heider Str. 1";
+
+        // Aktivitäts-Tracking: einmal pro Browser-Sitzung hochzählen & last_seen_at setzen
+        if (myUnit && !sessionStorage.getItem("portal_visit_logged")) {
+          sessionStorage.setItem("portal_visit_logged", "1");
+          const newCount = (Number(myUnit.login_count) || 0) + 1;
+          sb.from("units")
+            .update({ last_seen_at: new Date().toISOString(), login_count: newCount })
+            .eq("id", myUnit.id)
+            .then(() => {});
+        }
       }
 
       // Kontakt-Links setzen
@@ -1348,16 +1883,24 @@
     }
 
     async function loadAllData() {
-      const [monthlyRes, dailyRes, newsRes, settingsRes] = await Promise.all([
+      const [unitsRes, monthlyRes, dailyRes, newsRes, docsRes, settingsRes] = await Promise.all([
+        sb.from("units").select("*").order("id"),
         sb.from("monthly_readings").select("*").order("month", { ascending: true }),
         sb.from("daily_readings").select("*").order("day", { ascending: true }),
         sb.from("announcements").select("*").order("created_at", { ascending: false }),
+        sb.from("tenant_documents").select("*").order("created_at", { ascending: false }),
         sb.from("portal_settings").select("heat_factor").eq("id", 1).maybeSingle()
       ]);
+
+      if (!unitsRes.error && unitsRes.data) {
+        unitsMap = {};
+        unitsRes.data.forEach(u => { unitsMap[u.id] = u; });
+      }
 
       rawMonthlyData = monthlyRes.error ? [] : (monthlyRes.data || []);
       allDailyReadings = dailyRes.error ? [] : (dailyRes.data || []);
       allAnnouncements = newsRes.error ? [] : (newsRes.data || []);
+      allDocuments = docsRes.error ? [] : (docsRes.data || []);
 
       if (!settingsRes.error && settingsRes.data && settingsRes.data.heat_factor != null) {
         heatFactor = Number(settingsRes.data.heat_factor);
@@ -1377,6 +1920,7 @@
       updateAdminPlaceholders();
       populateReportMonths();
       renderReportStatus();
+      renderTenantActivity();
       renderAll();
     }
 
@@ -1390,6 +1934,7 @@
       renderKPIs();
       renderChart();
       renderTable();
+      renderDocuments();
     }
 
     function renderNews() {
@@ -1687,7 +2232,6 @@
       const yearFilter = document.getElementById("filterYear").value;
       const showUnitSub = isAdmin && document.getElementById("filterUnit").value === "all";
 
-      // Sortierung: neuester Monat zuerst, innerhalb eines Monats feste Reihenfolge der Wohnungen
       let rows = [...getFilteredReadings()].sort((a, b) => {
         if (a.monthKey !== b.monthKey) return b.monthKey.localeCompare(a.monthKey);
         const nameA = unitsMap[a.unit_id]?.name || String(a.unit_id);
@@ -1704,7 +2248,6 @@
         return;
       }
 
-      // Gesamtsummen für den gewählten Zeitraum berechnen
       const sumHeat = rows.reduce((s, r) => s + (Number(r.heat_kwh) || 0), 0);
       const sumPower = rows.reduce((s, r) => s + (Number(r.power_kwh) || 0), 0);
       const sumWater = rows.reduce((s, r) => s + (r.water_used_m3 || 0), 0);
