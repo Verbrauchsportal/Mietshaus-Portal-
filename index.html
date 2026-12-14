@@ -280,6 +280,193 @@
       flex-wrap: wrap;
     }
 
+    
+    /* === VERWALTUNG KACHEL-DASHBOARD === */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 680px) {
+      .admin-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .admin-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+      padding: 15px 14px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .admin-tile:hover {
+      background: #f8fafc;
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.09);
+      transform: translateY(-1px);
+    }
+    .admin-tile:active {
+      transform: scale(0.985);
+    }
+    .admin-tile-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .admin-tile-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.18rem;
+      background: var(--primary-light);
+      flex-shrink: 0;
+    }
+    .admin-tile-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .admin-tile-badge.alert {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .admin-tile-badge.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .admin-tile-badge.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .admin-tile-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .admin-tile-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Sticky Zurück-Leiste in Detailansicht */
+    .admin-backbar {
+      position: sticky;
+      top: 8px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .admin-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .admin-back-btn:hover {
+      background: #dbeafe;
+    }
+    .admin-section-crumb {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* Filter-Chips & Schnellvorlagen */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px 0;
+    }
+    .chip-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+    }
+    .chip-btn:hover {
+      background: #e2e8f0;
+    }
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .mini-remind-btn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .mini-remind-btn:hover {
+      background: #fde68a;
+    }
+    .admin-summary-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+    }
+    .test-mode-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #92400e;
+    }
+
     /* Forms & Buttons */
     label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
     input, select, textarea {
@@ -792,145 +979,295 @@
 
       <!-- TAB 5: VERWALTUNG (NUR ADMIN) -->
       <div id="tab-admin" class="hidden">
-        <!-- KARTE 1: DOKUMENT INS MIETER-POSTFACH LEGEN -->
-        <div class="card">
-          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">📄 Dokument ins Mieter-Postfach legen</h3>
-          <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
-            Lade Abrechnungen, Mietverträge oder Hausordnungen als PDF hoch (max. 15 MB). Jede Wohnung sieht nur ihre eigenen Dokumente sowie Mitteilungen an „Alle Wohnungen“.
-          </p>
-          <form id="docUploadForm">
-            <div class="form-grid">
-              <div>
-                <label for="docUnitSelect">Empfänger</label>
-                <select id="docUnitSelect" required></select>
-              </div>
-              <div>
-                <label for="docCategorySelect">Kategorie</label>
-                <select id="docCategorySelect" required>
-                  <option value="billing">Abrechnung</option>
-                  <option value="contract">Vertrag &amp; Protokoll</option>
-                  <option value="info">Haus-Info / Ordnung</option>
-                </select>
-              </div>
-              <div>
-                <label for="docTitleInput">Dokumententitel</label>
-                <input id="docTitleInput" type="text" required placeholder="z. B. Heizkostenabrechnung 2026" />
-              </div>
-              <div>
-                <label for="docFileInput">PDF-Datei auswählen</label>
-                <input id="docFileInput" type="file" accept="application/pdf,.pdf" required />
-              </div>
-            </div>
 
-            <label class="checkbox-row">
-              <input id="docNotifyEmail" type="checkbox" checked />
-              <span>Mieter zusätzlich per E-Mail über das neue Dokument informieren</span>
-            </label>
-
-            <button id="docUploadBtn" type="submit" class="btn-full-mobile">PDF hochladen</button>
-            <div id="docUploadMsg" class="msg"></div>
-          </form>
-
-          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
-            <div class="header-row" style="margin-bottom: 8px;">
-              <strong style="font-size: 0.9rem;">Hinterlegte Dokumente &amp; Lesestatus</strong>
-              <button type="button" class="secondary btn-sm" onclick="loadAllData()">Aktualisieren</button>
+        <!-- KACHEL-ÜBERSICHT (HAUPTMENÜ VERWALTUNG) -->
+        <div id="adminMenuView">
+          <div class="admin-summary-strip">
+            <div>
+              <strong style="font-size: 0.96rem;">Verwaltungszentrale</strong>
+              <div style="font-size: 0.78rem; color: var(--muted);">Tippe auf eine Kachel, um den Bereich zu öffnen</div>
             </div>
-            <div id="adminDocsList">
-              <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">Noch keine Dokumente hochgeladen.</p>
-            </div>
+            <button type="button" class="secondary btn-sm" onclick="loadAllData()">↻ Aktualisieren</button>
+          </div>
+
+          <div class="admin-grid">
+            <!-- KACHEL 1: POSTFACH & DOKUMENTE -->
+            <button type="button" class="admin-tile" onclick="openAdminSection('docs')">
+              <div class="admin-tile-top">
+                <span class="admin-tile-icon" style="background: #eff6ff; color: #1d4ed8;">📄</span>
+                <span id="tileDocsBadge" class="admin-tile-badge">0 Dokumente</span>
+              </div>
+              <div class="admin-tile-title">Postfach &amp; Dokumente</div>
+              <div id="tileDocsSub" class="admin-tile-sub">PDF hochladen &amp; Lesestatus prüfen</div>
+            </button>
+
+            <!-- KACHEL 2: ZÄHLERSTÄNDE -->
+            <button type="button" class="admin-tile" onclick="openAdminSection('readings')">
+              <div class="admin-tile-top">
+                <span class="admin-tile-icon" style="background: #ecfeff; color: #0e7490;">🔢</span>
+                <span id="tileReadingsBadge" class="admin-tile-badge">Monatswerte</span>
+              </div>
+              <div class="admin-tile-title">Zählerstände erfassen</div>
+              <div id="tileReadingsSub" class="admin-tile-sub">Wasser, Strom &amp; Wärme eintragen</div>
+            </button>
+
+            <!-- KACHEL 3: MONATSBERICHTE PER E-MAIL -->
+            <button type="button" class="admin-tile" onclick="openAdminSection('reports')">
+              <div class="admin-tile-top">
+                <span class="admin-tile-icon" style="background: #ecfdf5; color: #047857;">✉️</span>
+                <span id="tileReportsBadge" class="admin-tile-badge">E-Mail</span>
+              </div>
+              <div class="admin-tile-title">Monatsberichte senden</div>
+              <div id="tileReportsSub" class="admin-tile-sub">Versandstatus &amp; manueller Versand</div>
+            </button>
+
+            <!-- KACHEL 4: MIETER-AKTIVITÄT -->
+            <button type="button" class="admin-tile" onclick="openAdminSection('activity')">
+              <div class="admin-tile-top">
+                <span class="admin-tile-icon" style="background: #fef3c7; color: #b45309;">👀</span>
+                <span id="tileActivityBadge" class="admin-tile-badge">Logins</span>
+              </div>
+              <div class="admin-tile-title">Mieter-Aktivität</div>
+              <div id="tileActivitySub" class="admin-tile-sub">Letzter Login &amp; Aufrufe je Wohnung</div>
+            </button>
+
+            <!-- KACHEL 5: SCHWARZES BRETT -->
+            <button type="button" class="admin-tile" onclick="openAdminSection('news')">
+              <div class="admin-tile-top">
+                <span class="admin-tile-icon" style="background: #f3e8ff; color: #6d28d9;">📌</span>
+                <span id="tileNewsBadge" class="admin-tile-badge">0 Infos</span>
+              </div>
+              <div class="admin-tile-title">Schwarzes Brett</div>
+              <div id="tileNewsSub" class="admin-tile-sub">Haus-Mitteilung anschlagen</div>
+            </button>
+
+            <!-- KACHEL 6: HEIZUNGSFAKTOR & TARIFE -->
+            <button type="button" class="admin-tile" onclick="openAdminSection('settings')">
+              <div class="admin-tile-top">
+                <span class="admin-tile-icon" style="background: #ffedd5; color: #c2410c;">⚙️</span>
+                <span id="tileSettingsBadge" class="admin-tile-badge warn">+15 %</span>
+              </div>
+              <div class="admin-tile-title">Heizfaktor &amp; Tarife</div>
+              <div id="tileSettingsSub" class="admin-tile-sub">Verlustaufschlag &amp; Arbeitspreise</div>
+            </button>
           </div>
         </div>
 
-        <!-- KARTE 2: PORTAL-AKTIVITÄT DER MIETER -->
-        <div class="card">
-          <div class="header-row" style="margin-bottom: 4px;">
-            <h3 style="margin: 0; font-size: 1.05rem;">👀 Portal-Aktivität der Mieter</h3>
-            <button type="button" class="secondary btn-sm" onclick="loadAllData()">Aktualisieren</button>
+        <!-- DETAILANSICHT MIT STICKY ZURÜCK-LEISTE -->
+        <div id="adminDetailView" class="hidden">
+          <div class="admin-backbar">
+            <button type="button" class="admin-back-btn" onclick="closeAdminSection()">← Zurück zu den Kacheln</button>
+            <span id="adminSectionCrumb" class="admin-section-crumb">Bereich</span>
           </div>
-          <p style="color: var(--muted); font-size: 0.84rem; margin-top: 4px; margin-bottom: 10px;">
-            Zeigt dir, wann jede Mietpartei zuletzt im Verbrauchsportal aktiv war und wie oft sie es bisher geöffnet hat.
-          </p>
-          <div id="tenantActivityList" class="status-list" style="margin-bottom: 0;"></div>
-        </div>
 
-        <!-- KARTE 3: MONATSWERT EINTRAGEN -->
-        <div class="card">
-          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Monatswert eintragen / ergänzen</h3>
-          <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
-            Leere Felder bleiben unverändert (automatische Wärmewerte werden nicht überschrieben). Komma oder Punkt bei Dezimalzahlen sind beide möglich.
-          </p>
-          <form id="readingForm">
-            <div class="form-grid">
-              <div>
-                <label for="unitSelect">Wohnung</label>
-                <select id="unitSelect" required></select>
+          <!-- BEREICH 1: DOKUMENT INS MIETER-POSTFACH LEGEN -->
+          <div id="admin-sec-docs" class="hidden">
+            <div class="card">
+              <h3 style="font-size: 1.05rem; margin-bottom: 4px;">📄 Dokument ins Mieter-Postfach legen</h3>
+              <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
+                Lade Abrechnungen, Mietverträge oder Hausordnungen als PDF hoch (max. 15 MB). Jede Wohnung sieht nur ihre eigenen Dokumente sowie Mitteilungen an „Alle Wohnungen“.
+              </p>
+              <form id="docUploadForm">
+                <div class="form-grid">
+                  <div>
+                    <label for="docUnitSelect">Empfänger</label>
+                    <select id="docUnitSelect" required></select>
+                  </div>
+                  <div>
+                    <label for="docCategorySelect">Kategorie</label>
+                    <select id="docCategorySelect" required>
+                      <option value="billing">Abrechnung</option>
+                      <option value="contract">Vertrag &amp; Protokoll</option>
+                      <option value="info">Haus-Info / Ordnung</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="docTitleInput">Dokumententitel</label>
+                    <input id="docTitleInput" type="text" required placeholder="z. B. Heizkostenabrechnung 2026" />
+                    <div class="chip-row" style="margin-top: 6px; margin-bottom: 0;">
+                      <button type="button" class="chip-btn" onclick="setDocTitlePreset('Heizkostenabrechnung 2026')">Heizkostenabrechnung</button>
+                      <button type="button" class="chip-btn" onclick="setDocTitlePreset('Betriebskostenabrechnung 2026')">Betriebskosten</button>
+                      <button type="button" class="chip-btn" onclick="setDocTitlePreset('Hausordnung Heider Str. 1')">Hausordnung</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="docFileInput">PDF-Datei auswählen</label>
+                    <input id="docFileInput" type="file" accept="application/pdf,.pdf" required />
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input id="docNotifyEmail" type="checkbox" checked />
+                  <span>Mieter zusätzlich per E-Mail über das neue Dokument informieren</span>
+                </label>
+
+                <button id="docUploadBtn" type="submit" class="btn-full-mobile">PDF hochladen</button>
+                <div id="docUploadMsg" class="msg"></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="header-row" style="margin-bottom: 8px;">
+                <div>
+                  <strong style="font-size: 0.96rem;">Hinterlegte Dokumente &amp; Lesestatus</strong>
+                  <div style="font-size: 0.78rem; color: var(--muted);">Filtere nach Wohnung oder ungelesenen Dokumenten</div>
+                </div>
+                <button type="button" class="secondary btn-sm" onclick="loadAllData()">Aktualisieren</button>
               </div>
-              <div>
-                <label for="monthInput">Monat</label>
-                <input id="monthInput" type="month" required />
+
+              <div id="adminDocFilterChips" class="chip-row">
+                <button type="button" class="chip-btn active" data-docfilter="all" onclick="setAdminDocFilter('all')">Alle</button>
+                <button type="button" class="chip-btn" data-docfilter="unread" onclick="setAdminDocFilter('unread')">⏳ Ungelesen</button>
               </div>
-              <div>
-                <label for="heatInput">Wärme (kWh)</label>
-                <input id="heatInput" type="text" inputmode="decimal" placeholder="leer = unverändert" />
-              </div>
-              <div>
-                <label for="powerInput">Strom (kWh)</label>
-                <input id="powerInput" type="text" inputmode="decimal" placeholder="leer = unverändert" />
-              </div>
-              <div>
-                <label for="waterInput">Wasserstand (m³)</label>
-                <input id="waterInput" type="text" inputmode="decimal" placeholder="z. B. 8,01" />
+
+              <div id="adminDocsList">
+                <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">Noch keine Dokumente hochgeladen.</p>
               </div>
             </div>
-            <button type="submit" class="btn-full-mobile">Speichern</button>
-            <div id="readingMsg" class="msg"></div>
-          </form>
-        </div>
-
-        <!-- KARTE 4: VERBRAUCHSBERICHTE PER E-MAIL SENDEN -->
-        <div class="card">
-          <div class="header-row" style="margin-bottom: 4px;">
-            <h3 style="margin: 0; font-size: 1.05rem;">✉️ Verbrauchsberichte per E-Mail senden</h3>
-            <span class="badge">Auto-Versand: 5. des Monats</span>
           </div>
-          <p style="color: var(--muted); font-size: 0.84rem; margin-top: 4px; margin-bottom: 10px;">
-            Hier kannst du den Versand für einen Monat vorab manuell auslösen. Bereits manuell versendete Wohnungen werden am 5. des Monats nicht erneut verschickt.
-          </p>
 
-          <div style="display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 170px;">
-              <label for="reportMonthSelect" style="margin-top: 0;">Berichtsmonat auswählen</label>
-              <select id="reportMonthSelect"></select>
+          <!-- BEREICH 2: MONATSWERT EINTRAGEN -->
+          <div id="admin-sec-readings" class="hidden">
+            <div class="card">
+              <h3 style="font-size: 1.05rem; margin-bottom: 4px;">🔢 Monatswert eintragen / ergänzen</h3>
+              <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
+                Leere Felder bleiben unverändert (automatische Wärmewerte werden nicht überschrieben). Komma oder Punkt bei Dezimalzahlen sind beide möglich.
+              </p>
+              <form id="readingForm">
+                <div class="form-grid">
+                  <div>
+                    <label for="unitSelect">Wohnung</label>
+                    <select id="unitSelect" required></select>
+                  </div>
+                  <div>
+                    <label for="monthInput">Monat</label>
+                    <input id="monthInput" type="month" required />
+                  </div>
+                  <div>
+                    <label for="heatInput">Wärme (kWh)</label>
+                    <input id="heatInput" type="text" inputmode="decimal" placeholder="leer = unverändert" />
+                  </div>
+                  <div>
+                    <label for="powerInput">Strom (kWh)</label>
+                    <input id="powerInput" type="text" inputmode="decimal" placeholder="leer = unverändert" />
+                  </div>
+                  <div>
+                    <label for="waterInput">Wasserstand (m³)</label>
+                    <input id="waterInput" type="text" inputmode="decimal" placeholder="z. B. 8,01" />
+                  </div>
+                </div>
+                <button type="submit" class="btn-full-mobile">Speichern</button>
+                <div id="readingMsg" class="msg"></div>
+              </form>
             </div>
-            <button type="button" class="secondary" style="padding: 10px 14px;" onclick="refreshReportStatus()">Status prüfen</button>
+
+            <div class="card">
+              <h4 style="margin: 0 0 6px 0; font-size: 0.94rem;">Vollständigkeit im gewählten Monat</h4>
+              <div id="readingCompletenessList" class="status-list" style="margin: 0;"></div>
+            </div>
           </div>
 
-          <div id="reportStatusList" class="status-list"></div>
+          <!-- BEREICH 3: VERBRAUCHSBERICHTE PER E-MAIL SENDEN -->
+          <div id="admin-sec-reports" class="hidden">
+            <div class="card">
+              <div class="header-row" style="margin-bottom: 4px;">
+                <h3 style="margin: 0; font-size: 1.05rem;">✉️ Verbrauchsberichte per E-Mail senden</h3>
+                <span class="badge">Auto-Versand: 5. des Monats</span>
+              </div>
+              <p style="color: var(--muted); font-size: 0.84rem; margin-top: 4px; margin-bottom: 10px;">
+                Hier kannst du den Versand für einen Monat vorab manuell auslösen. Bereits manuell versendete Wohnungen werden am 5. des Monats nicht erneut verschickt.
+              </p>
 
-          <button id="sendReportsBtn" type="button" class="success-btn btn-full-mobile" onclick="openRecipientModal()">
-            Monatsberichte jetzt per E-Mail senden
-          </button>
-          <div id="reportSendMsg" class="msg"></div>
-        </div>
+              <div style="display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 170px;">
+                  <label for="reportMonthSelect" style="margin-top: 0;">Berichtsmonat auswählen</label>
+                  <select id="reportMonthSelect"></select>
+                </div>
+                <button type="button" class="secondary" style="padding: 10px 14px;" onclick="refreshReportStatus()">Status prüfen</button>
+              </div>
 
-        <!-- KARTE 5: MITTEILUNG ANSCHLAGEN -->
-        <div class="card">
-          <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Neue Mitteilung ans Schwarze Brett</h3>
-          <form id="newsForm">
-            <label for="newsTitle">Überschrift</label>
-            <input id="newsTitle" type="text" required placeholder="z. B. Strom- & Gaspreise ab 01.01.2027" />
-            <label for="newsBody">Nachricht</label>
-            <textarea id="newsBody" required placeholder="Kurze Info für alle Mieter..."></textarea>
-            <button type="submit" class="btn-full-mobile">Veröffentlichen</button>
-            <div id="newsMsg" class="msg"></div>
-          </form>
+              <div id="reportStatusList" class="status-list"></div>
+
+              <button id="sendReportsBtn" type="button" class="success-btn btn-full-mobile" onclick="openRecipientModal()">
+                Monatsberichte jetzt per E-Mail senden
+              </button>
+              <div id="reportSendMsg" class="msg"></div>
+            </div>
+          </div>
+
+          <!-- BEREICH 4: PORTAL-AKTIVITÄT DER MIETER -->
+          <div id="admin-sec-activity" class="hidden">
+            <div class="card">
+              <div class="header-row" style="margin-bottom: 4px;">
+                <h3 style="margin: 0; font-size: 1.05rem;">👀 Portal-Aktivität der Mieter</h3>
+                <button type="button" class="secondary btn-sm" onclick="loadAllData()">Aktualisieren</button>
+              </div>
+              <p style="color: var(--muted); font-size: 0.84rem; margin-top: 4px; margin-bottom: 10px;">
+                Zeigt dir, wann jede Mietpartei zuletzt im Verbrauchsportal aktiv war und wie oft sie es bisher geöffnet hat.
+              </p>
+              <div id="tenantActivityList" class="status-list" style="margin-bottom: 0;"></div>
+            </div>
+          </div>
+
+          <!-- BEREICH 5: MITTEILUNG ANSCHLAGEN -->
+          <div id="admin-sec-news" class="hidden">
+            <div class="card">
+              <h3 style="font-size: 1.05rem; margin-bottom: 4px;">📌 Neue Mitteilung ans Schwarze Brett</h3>
+              <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
+                Erscheint oben im Portal als gelbes Hinweis-Banner für alle Mieter sowie im Reiter „Infos“.
+              </p>
+              <form id="newsForm">
+                <label for="newsTitle">Überschrift</label>
+                <input id="newsTitle" type="text" required placeholder="z. B. Strom- & Gaspreise ab 01.01.2027" />
+                <label for="newsBody">Nachricht</label>
+                <textarea id="newsBody" required placeholder="Kurze Info für alle Mieter..."></textarea>
+                <button type="submit" class="btn-full-mobile">Veröffentlichen</button>
+                <div id="newsMsg" class="msg"></div>
+              </form>
+            </div>
+          </div>
+
+          <!-- BEREICH 6: HEIZUNGSFAKTOR & TARIFE -->
+          <div id="admin-sec-settings" class="hidden">
+            <div class="card">
+              <h3 style="font-size: 1.05rem; margin-bottom: 4px;">⚙️ Heizungsfaktor &amp; hinterlegte Arbeitspreise</h3>
+              <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0;">
+                Schnellzugriff auf den Verlustaufschlag der Heizungsanlage sowie Übersicht der aktuell im Portal hinterlegten Arbeitspreise.
+              </p>
+
+              <div class="status-list" style="margin-top: 10px;">
+                <div class="status-row">
+                  <div class="status-unit-info">
+                    <span class="status-unit-name">Aktueller Heizungs-Verlustfaktor</span>
+                    <span class="status-unit-vals">Aufschlag für Erzeugung &amp; Leitungsverluste (gelber Balkenteil)</span>
+                  </div>
+                  <span id="adminSettingsFactorPill" class="status-pill pending">1,15 (+15 %)</span>
+                </div>
+                <div class="status-row">
+                  <div class="status-unit-info">
+                    <span class="status-unit-name">Tarife 2026 (brutto)</span>
+                    <span class="status-unit-vals">Wärme 10,99 ct/kWh · Strom 27,99 ct/kWh · Wasser 4,50 €/m³</span>
+                  </div>
+                  <span class="status-pill missing">2026</span>
+                </div>
+                <div class="status-row">
+                  <div class="status-unit-info">
+                    <span class="status-unit-name">Tarife ab 2027 (brutto)</span>
+                    <span class="status-unit-vals">Wärme 13,49 ct/kWh · Strom 31,79 ct/kWh · Wasser 4,50 €/m³</span>
+                  </div>
+                  <span class="status-pill sent">ab 2027</span>
+                </div>
+              </div>
+
+              <button type="button" class="secondary btn-full-mobile" onclick="switchTab('overview'); document.getElementById('sliderBox').scrollIntoView({ behavior: 'smooth' });">
+                Faktor-Schieberegler in der Übersicht öffnen →
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- AUSWAHL-MODAL FÜR EMPFÄNGER -->
+      <!-- AUSWAHL-MODAL FÜR EMPFÄNGER -->
   <div id="recipientModal" class="modal-backdrop hidden" onclick="if(event.target === this) closeRecipientModal()">
     <div class="modal-card">
       <h3 style="margin: 0 0 4px 0; font-size: 1.1rem;">Empfänger auswählen</h3>
@@ -1091,6 +1428,179 @@
       }
     });
 
+    let activeAdminSection = null;
+    let adminDocFilter = "all";
+
+    const ADMIN_SECTION_TITLES = {
+      docs: "📄 Postfach & Dokumente",
+      readings: "🔢 Zählerstände erfassen",
+      reports: "✉️ Monatsberichte senden",
+      activity: "👀 Mieter-Aktivität",
+      news: "📌 Schwarzes Brett",
+      settings: "⚙️ Heizfaktor & Tarife"
+    };
+
+    function openAdminSection(secKey) {
+      activeAdminSection = secKey;
+      document.getElementById("adminMenuView").classList.add("hidden");
+      document.getElementById("adminDetailView").classList.remove("hidden");
+      document.getElementById("adminSectionCrumb").textContent = ADMIN_SECTION_TITLES[secKey] || "Verwaltung";
+
+      Object.keys(ADMIN_SECTION_TITLES).forEach(k => {
+        const el = document.getElementById("admin-sec-" + k);
+        if (el) el.classList.toggle("hidden", k !== secKey);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeAdminSection() {
+      activeAdminSection = null;
+      document.getElementById("adminDetailView").classList.add("hidden");
+      document.getElementById("adminMenuView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setDocTitlePreset(presetText) {
+      const inp = document.getElementById("docTitleInput");
+      if (inp) {
+        inp.value = presetText;
+        inp.focus();
+      }
+    }
+
+    function setAdminDocFilter(filterVal) {
+      adminDocFilter = filterVal;
+      document.querySelectorAll("#adminDocFilterChips .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.docfilter === filterVal);
+      });
+      renderDocuments();
+    }
+
+    async function resendDocumentReminder(docId) {
+      if (!isAdmin) return;
+      const doc = allDocuments.find(d => String(d.id) === String(docId));
+      if (!doc) return;
+      const targetLabel = doc.unit_id === "all" ? "Alle Wohnungen" : (unitsMap[doc.unit_id]?.name || doc.unit_id);
+      if (!confirm(`Erinnerungs-E-Mail für „${doc.title}“ erneut an ${targetLabel} senden?`)) return;
+
+      try {
+        const webhookUrl = `${HA_REPORT_WEBHOOK_URL}?mode=doc_notify&target=${encodeURIComponent(doc.unit_id)}&title=${encodeURIComponent(doc.title)}`;
+        await fetch(webhookUrl, { method: "POST", mode: "no-cors" });
+        alert(`Erinnerung für „${doc.title}“ an ${targetLabel} ausgelöst!`);
+      } catch (err) {
+        alert("Fehler beim Senden der Erinnerung: " + err.message);
+      }
+    }
+
+    function updateAdminTiles() {
+      if (!isAdmin) return;
+
+      // 1. Postfach-Kachel
+      const totalDocs = allDocuments.length;
+      const unreadDocs = allDocuments.filter(d => d.unit_id !== "all" && !d.opened_at).length;
+      const docsBadge = document.getElementById("tileDocsBadge");
+      const docsSub = document.getElementById("tileDocsSub");
+      if (unreadDocs > 0) {
+        docsBadge.textContent = `${unreadDocs} ungelesen`;
+        docsBadge.className = "admin-tile-badge alert";
+      } else {
+        docsBadge.textContent = `${totalDocs} Dok.`;
+        docsBadge.className = totalDocs > 0 ? "admin-tile-badge ok" : "admin-tile-badge";
+      }
+      docsSub.textContent = totalDocs === 0
+        ? "Noch keine PDFs hinterlegt"
+        : `${totalDocs} hinterlegt · ${unreadDocs} noch offen`;
+
+      // 2. Zählerstände-Kachel (Vollständigkeit aktueller Monat)
+      const selectedYM = document.getElementById("monthInput").value;
+      const unitIds = Object.keys(unitsMap).sort();
+      let completeCount = 0;
+      const compRowsHtml = unitIds.map(uid => {
+        const uName = escapeHtml(unitsMap[uid]?.name || uid);
+        const rec = enrichedReadings.find(r => r.unit_id === uid && r.monthKey === selectedYM);
+        const hasH = rec && rec.heat_kwh != null;
+        const hasP = rec && rec.power_kwh != null;
+        const hasW = rec && rec.water_meter_m3 != null;
+        if (hasH && hasP && hasW) completeCount++;
+
+        const missingParts = [];
+        if (!hasH) missingParts.push("Wärme");
+        if (!hasP) missingParts.push("Strom");
+        if (!hasW) missingParts.push("Wasser");
+
+        const pill = missingParts.length === 0
+          ? `<span class="status-pill sent">✓ Vollständig</span>`
+          : `<span class="status-pill pending">Fehlt: ${missingParts.join(", ")}</span>`;
+
+        return `
+          <div class="status-row">
+            <div class="status-unit-info">
+              <span class="status-unit-name">${uName}</span>
+              <span class="status-unit-vals">${formatMonth(selectedYM)}</span>
+            </div>
+            ${pill}
+          </div>
+        `;
+      }).join("");
+
+      const compEl = document.getElementById("readingCompletenessList");
+      if (compEl) compEl.innerHTML = compRowsHtml;
+
+      const rBadge = document.getElementById("tileReadingsBadge");
+      const rSub = document.getElementById("tileReadingsSub");
+      if (unitIds.length > 0) {
+        rBadge.textContent = `${completeCount}/${unitIds.length} komplett`;
+        rBadge.className = completeCount === unitIds.length ? "admin-tile-badge ok" : "admin-tile-badge warn";
+        rSub.textContent = `${formatMonth(selectedYM)} · Werte eintragen`;
+      }
+
+      // 3. Monatsberichte-Kachel
+      const repYM = document.getElementById("reportMonthSelect").value;
+      let sentCount = 0;
+      unitIds.forEach(uid => {
+        const rec = enrichedReadings.find(r => r.unit_id === uid && r.monthKey === repYM);
+        if (rec && rec.report_sent_at) sentCount++;
+      });
+      const repBadge = document.getElementById("tileReportsBadge");
+      const repSub = document.getElementById("tileReportsSub");
+      if (unitIds.length > 0 && repYM) {
+        repBadge.textContent = `${sentCount}/${unitIds.length} gesendet`;
+        repBadge.className = sentCount === unitIds.length ? "admin-tile-badge ok" : "admin-tile-badge warn";
+        repSub.textContent = `Bericht ${formatMonth(repYM)} versenden`;
+      }
+
+      // 4. Mieter-Aktivität-Kachel
+      const activeTenants = unitIds.filter(uid => unitsMap[uid]?.last_seen_at).length;
+      const actBadge = document.getElementById("tileActivityBadge");
+      const actSub = document.getElementById("tileActivitySub");
+      actBadge.textContent = `${activeTenants}/${unitIds.length} aktiv`;
+      actBadge.className = activeTenants > 0 ? "admin-tile-badge ok" : "admin-tile-badge";
+      const latestUnit = unitIds
+        .map(uid => unitsMap[uid])
+        .filter(u => u && u.last_seen_at)
+        .sort((a, b) => new Date(b.last_seen_at) - new Date(a.last_seen_at))[0];
+      actSub.textContent = latestUnit
+        ? `Zuletzt: ${latestUnit.name}`
+        : "Bisher noch kein Mieter-Login";
+
+      // 5. Schwarzes Brett-Kachel
+      const newsCount = allAnnouncements.length;
+      const newsBadge = document.getElementById("tileNewsBadge");
+      const newsSub = document.getElementById("tileNewsSub");
+      newsBadge.textContent = `${newsCount} aktiv`;
+      newsBadge.className = newsCount > 0 ? "admin-tile-badge ok" : "admin-tile-badge";
+      newsSub.textContent = newsCount > 0
+        ? allAnnouncements[0].title
+        : "Neue Haus-Info veröffentlichen";
+
+      // 6. Heizfaktor-Kachel
+      const pct = Math.round((heatFactor - 1) * 100);
+      const setBadge = document.getElementById("tileSettingsBadge");
+      const setPill = document.getElementById("adminSettingsFactorPill");
+      setBadge.textContent = `+${pct} %`;
+      if (setPill) setPill.textContent = `${fmtNum(heatFactor, 2)} (+${pct} %)`;
+    }
+
     // === NAVIGATION ===
     function switchTab(tabName) {
       ["overview", "history", "docs", "info", "admin"].forEach(t => {
@@ -1099,6 +1609,10 @@
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
+      if (tabName === "admin" && isAdmin) {
+        closeAdminSection();
+        updateAdminTiles();
+      }
     }
 
     function setChartMetric(metric) {
@@ -1224,6 +1738,7 @@
       } else {
         msg.className = "msg success";
         msg.textContent = `Faktor ${fmtNum(heatFactor, 2)} dauerhaft gespeichert.`;
+        updateAdminTiles();
         setTimeout(() => { msg.textContent = ""; }, 3500);
       }
     });
@@ -1462,12 +1977,32 @@
         }).join("");
       }
 
-      // Admin-Verwaltungsliste (alle Dokumente mit Lesebestätigung & Löschen)
+      // Admin-Verwaltungsliste (Filter-Chips + Lesebestätigung + Erinnerung + Löschen)
       if (isAdmin && adminListEl) {
-        if (allDocuments.length === 0) {
-          adminListEl.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem; margin: 0;">Noch keine Dokumente hochgeladen.</p>';
+        const chipsContainer = document.getElementById("adminDocFilterChips");
+        if (chipsContainer) {
+          const unitChips = Object.keys(unitsMap).sort().map(uid => {
+            const uName = escapeHtml(unitsMap[uid]?.name || uid);
+            return `<button type="button" class="chip-btn ${adminDocFilter === uid ? "active" : ""}" data-docfilter="${escapeHtml(uid)}" onclick="setAdminDocFilter('${escapeHtml(uid)}')">${uName}</button>`;
+          }).join("");
+          chipsContainer.innerHTML = `
+            <button type="button" class="chip-btn ${adminDocFilter === "all" ? "active" : ""}" data-docfilter="all" onclick="setAdminDocFilter('all')">Alle (${allDocuments.length})</button>
+            <button type="button" class="chip-btn ${adminDocFilter === "unread" ? "active" : ""}" data-docfilter="unread" onclick="setAdminDocFilter('unread')">⏳ Ungelesen</button>
+            ${unitChips}
+          `;
+        }
+
+        let adminFilteredDocs = [...allDocuments];
+        if (adminDocFilter === "unread") {
+          adminFilteredDocs = adminFilteredDocs.filter(d => d.unit_id !== "all" && !d.opened_at);
+        } else if (adminDocFilter !== "all") {
+          adminFilteredDocs = adminFilteredDocs.filter(d => d.unit_id === adminDocFilter || d.unit_id === "all");
+        }
+
+        if (adminFilteredDocs.length === 0) {
+          adminListEl.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem; margin: 0;">Keine Dokumente für diesen Filter vorhanden.</p>';
         } else {
-          adminListEl.innerHTML = allDocuments.map(d => {
+          adminListEl.innerHTML = adminFilteredDocs.map(d => {
             const cat = DOC_CATEGORIES[d.category] || DOC_CATEGORIES.info;
             const dateStr = new Date(d.created_at).toLocaleDateString("de-DE");
             const targetLabel = d.unit_id === "all"
@@ -1475,12 +2010,14 @@
               : (unitsMap[d.unit_id]?.name || d.unit_id);
 
             let readStatusHtml = "";
+            let remindBtnHtml = "";
             if (d.unit_id === "all") {
               readStatusHtml = '<span class="status-pill missing">Sammel-Info</span>';
             } else if (d.opened_at) {
               readStatusHtml = `<span class="status-pill sent">✓ Gelesen (${formatDateTimeDE(d.opened_at)})</span>`;
             } else {
               readStatusHtml = '<span class="status-pill pending">⏳ Noch ungelesen</span>';
+              remindBtnHtml = `<button type="button" class="mini-remind-btn" onclick="resendDocumentReminder(${d.id})">✉ Erinnern</button>`;
             }
 
             return `
@@ -1495,6 +2032,7 @@
                 </div>
                 <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                   ${readStatusHtml}
+                  ${remindBtnHtml}
                   <button type="button" class="secondary btn-sm" onclick="openDocument(${d.id})">Öffnen</button>
                   <button type="button" class="danger-sm" onclick="deleteDocument(${d.id})">Löschen</button>
                 </div>
@@ -1556,7 +2094,7 @@
     }
 
     document.getElementById("unitSelect").addEventListener("change", updateAdminPlaceholders);
-    document.getElementById("monthInput").addEventListener("change", updateAdminPlaceholders);
+    document.getElementById("monthInput").addEventListener("change", () => { updateAdminPlaceholders(); updateAdminTiles(); });
 
     // === ADMIN: E-MAIL-BERICHTE STATUS & MANUELLER VERSAND ===
     function populateReportMonths() {
@@ -1634,6 +2172,7 @@
     document.getElementById("reportMonthSelect").addEventListener("change", () => {
       document.getElementById("reportSendMsg").textContent = "";
       renderReportStatus();
+      updateAdminTiles();
     });
 
     async function refreshReportStatus() {
@@ -1921,6 +2460,7 @@
       populateReportMonths();
       renderReportStatus();
       renderTenantActivity();
+      updateAdminTiles();
       renderAll();
     }
 
